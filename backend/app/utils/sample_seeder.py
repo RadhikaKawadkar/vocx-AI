@@ -144,11 +144,29 @@ def seed_database(db: Session):
         db.add(rule1)
         db.add(rule2)
 
+    # Commit admin user and default automation rules before model-dependent feedback seeding
+    db.commit()
+
     # 3. Seed Feedback Items
     if db.query(FeedbackItem).count() == 0:
+        from app.services.category_service import category_service, resolve_text_for_category
+        from app.utils.logger import logger
+
+        try:
+            category_service.get_classifier()
+        except FileNotFoundError as exc:
+            logger.warning(f"Skipping initial feedback sample seeding (category model unavailable): {exc}")
+            return
+
         base_time = datetime.datetime.utcnow() - datetime.timedelta(days=5)
         for idx, item in enumerate(SAMPLE_INDIAN_FEEDBACK):
             nlp_res = nlp_engine.process_feedback(item["text"], source=item["source"])
+            text_for_cat = resolve_text_for_category(
+                original_text=item["text"],
+                detected_language=nlp_res["detected_language"],
+                english_translation=nlp_res["english_translation"],
+            )
+            cat_res = category_service.classify_text(text_for_cat, nlp_res["sentiment"])
             created_dt = base_time + datetime.timedelta(hours=idx * 7)
             
             fb = FeedbackItem(
@@ -166,6 +184,9 @@ def seed_database(db: Session):
                 is_escalated=(nlp_res["urgency_level"] == "Critical"),
                 location_state=item["state"],
                 tags=nlp_res["tags"],
+                category=cat_res["primary_category"],
+                category_confidence=cat_res["confidence"],
+                secondary_categories=cat_res["secondary_categories"],
                 created_at=created_dt
             )
             db.add(fb)

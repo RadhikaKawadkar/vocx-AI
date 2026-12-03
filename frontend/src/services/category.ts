@@ -6,6 +6,7 @@ export interface SecondaryCategoryItem {
 }
 
 export interface CategoryClassifyResponse {
+  category?: string;
   primary_category: string;
   confidence: number;
   secondary_categories: SecondaryCategoryItem[];
@@ -21,6 +22,7 @@ export interface CategoryDistributionItem {
 
 export interface CategoryAnalyticsResponse {
   total_records: number;
+  mean_confidence?: number;
   distribution: CategoryDistributionItem[];
 }
 

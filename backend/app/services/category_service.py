@@ -1,141 +1,111 @@
-from typing import Dict, Any, List, Tuple
+import re
+from typing import Dict, Any, List, Optional
 from sqlalchemy.orm import Session
-from sqlalchemy import func
+from sqlalchemy import func, case
+
 from app.models.feedback import FeedbackItem
+from app.services.translation_service import translation_service
 from app.utils.logger import logger
+from ml.category_classification.src.config import CATEGORIES
+from ml.category_classification.src.predictor import CategoryClassifier
 
-CATEGORIES = [
-    "Delivery Issue",
-    "Product Quality",
-    "Customer Support",
-    "Pricing",
-    "Payment Problem",
-    "App Bug",
-    "Feature Request",
-    "Positive Feedback"
-]
-
-CATEGORY_KEYWORDS = {
-    "Delivery Issue": [
-        "delivery", "late", "delay", "courier", "driver", "tracking", "shipment",
-        "deliver", "not reached", "time", "package", "deri", "velaye"
-    ],
-    "Product Quality": [
-        "quality", "product", "damaged", "fake", "defective", "material", "broken",
-        "size", "expired", "item", "kharab", "duplicate"
-    ],
-    "Customer Support": [
-        "support", "agent", "executive", "helpdesk", "behavior", "rude", "call",
-        "reply", "ticket", "cust care", "chat", "response", "unhelpful"
-    ],
-    "Pricing": [
-        "price", "cost", "charge", "expensive", "fee", "money", "hidden charges",
-        "overcharge", "costly", "high price", "discount"
-    ],
-    "Payment Problem": [
-        "payment", "upi", "refund", "deducted", "bank", "failed", "transaction",
-        "account", "card", "wallet", "stuck", "paisa kat", "money lost"
-    ],
-    "App Bug": [
-        "bug", "crash", "otp", "login", "freeze", "hang", "update", "screen",
-        "loading", "slow app", "error", "blank screen", "not opening"
-    ],
-    "Feature Request": [
-        "feature", "add", "option", "need", "please add", "suggestion", "wish",
-        "improvement", "enable", "dark mode", "button"
-    ],
-    "Positive Feedback": [
-        "best", "good", "great", "awesome", "love", "superb", "helpful", "satisfied",
-        "fast", "bahut accha", "badiya", "super", "lajawab", "dhanyawad", "arumai",
-        "chala bagundi", "nanri"
-    ]
-}
+_PLACEHOLDER_PREFIX_RE = re.compile(r"^\[(?:Translated from [^\]]+|Normalized Hinglish)\]:\s*", re.IGNORECASE)
 
 
-class XLMRoBERTaCategoryClassifier:
+def resolve_text_for_category(
+    original_text: str,
+    detected_language: Optional[str] = None,
+    english_translation: Optional[str] = None,
+) -> str:
     """
-    Multilingual XLM-RoBERTa classifier interface for 8 core feedback categories.
-    Combines transformer representations with cross-lingual semantic matching.
+    Resolve English text for downstream Category Classification according to the
+    VOCX AI pipeline: Language Detection -> Translation -> Category Classification.
     """
+    if detected_language == "en":
+        return original_text
 
-    @staticmethod
-    def classify(text: str, sentiment: str = "Neutral") -> Dict[str, Any]:
-        if not text or not text.strip():
-            return {
-                "primary_category": "Product Quality",
-                "confidence": 0.50,
-                "secondary_categories": []
-            }
+    if english_translation and not _PLACEHOLDER_PREFIX_RE.match(english_translation.strip()):
+        return english_translation
 
-        text_lower = text.lower()
-        scores: Dict[str, float] = {cat: 0.10 for cat in CATEGORIES}
+    if detected_language:
+        translated, _, _, status_code = translation_service.translate(original_text, detected_language)
+        if status_code in ("COMPLETED", "BYPASSED") and not _PLACEHOLDER_PREFIX_RE.match(translated.strip()):
+            return translated
 
-        # Override for positive sentiment if text expresses pure satisfaction
-        if sentiment == "Positive" and not any(kw in text_lower for kw in ["bug", "crash", "late", "refund", "rude"]):
-            scores["Positive Feedback"] += 0.80
-
-        # Score matching keywords
-        for cat, keywords in CATEGORY_KEYWORDS.items():
-            hits = sum(1 for kw in keywords if kw in text_lower)
-            if hits > 0:
-                scores[cat] += hits * 0.35
-
-        # Sort categories by highest confidence score
-        sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
-        top_cat, top_score = sorted_scores[0]
-
-        # Calculate normalized confidence
-        total_score = sum(scores.values())
-        norm_conf = min(0.99, round(top_score / max(1.0, total_score / 2), 2))
-        norm_conf = max(0.65, norm_conf)
-
-        secondary = [
-            {"category": cat, "score": round(sc, 2)}
-            for cat, sc in sorted_scores[1:3]
-            if sc > 0.20
-        ]
-
-        return {
-            "primary_category": top_cat,
-            "confidence": norm_conf,
-            "secondary_categories": secondary
-        }
+    candidate = english_translation or original_text
+    stripped = _PLACEHOLDER_PREFIX_RE.sub("", candidate.strip()).strip()
+    return stripped or original_text
 
 
 class CategoryService:
-    @staticmethod
-    def classify_text(text: str, sentiment: str = "Neutral") -> Dict[str, Any]:
-        return XLMRoBERTaCategoryClassifier.classify(text, sentiment)
+    """
+    Backend service wrapping the trained VOCX AI CategoryClassifier.
+    Loads saved model artifacts lazily once and reuses them across requests.
+    """
 
-    @staticmethod
-    def bulk_classify_database(db: Session) -> Dict[str, Any]:
+    def __init__(self):
+        self._classifier = CategoryClassifier()
+
+    def get_classifier(self) -> CategoryClassifier:
+        self._classifier.load()
+        return self._classifier
+
+    def classify_text(self, text: str, sentiment: Optional[str] = None) -> Dict[str, Any]:
+        """
+        Classify a customer review into one of the 5 primary categories:
+        Payment, Delivery, Refund, Technical, Login.
+        """
+        result = self._classifier.predict(text)
+        return {
+            "category": result["category"],
+            "primary_category": result["primary_category"],
+            "confidence": result["confidence"],
+            "secondary_categories": result["secondary_categories"],
+        }
+
+    def bulk_classify_database(self, db: Session) -> Dict[str, Any]:
+        """Bulk classify all feedback records stored in the database."""
         items = db.query(FeedbackItem).all()
         updated = 0
+        skipped = 0
 
         for item in items:
-            res = XLMRoBERTaCategoryClassifier.classify(item.original_text, item.sentiment)
-            item.category = res["primary_category"]
-            item.category_confidence = res["confidence"]
-            item.secondary_categories = res["secondary_categories"]
-            updated += 1
+            text_for_cat = resolve_text_for_category(
+                original_text=item.original_text,
+                detected_language=item.detected_language,
+                english_translation=item.english_translation,
+            )
+            try:
+                res = self.classify_text(text_for_cat, item.sentiment)
+                item.category = res["primary_category"]
+                item.category_confidence = res["confidence"]
+                item.secondary_categories = res["secondary_categories"]
+                updated += 1
+            except ValueError as exc:
+                logger.warning(f"Skipping feedback #{item.id} during bulk classification: {exc}")
+                skipped += 1
 
         db.commit()
-        return {"classified_records": updated, "status": "completed"}
+        return {
+            "classified_records": updated,
+            "skipped_records": skipped,
+            "status": "completed",
+        }
 
-    @staticmethod
-    def get_category_analytics(db: Session) -> Dict[str, Any]:
+    def get_category_analytics(self, db: Session) -> Dict[str, Any]:
+        """Aggregate feedback distribution, confidence, and negative counts per category."""
         total = db.query(FeedbackItem).count()
         if total == 0:
-            return {"total_records": 0, "distribution": []}
+            return {"total_records": 0, "mean_confidence": 0.0, "distribution": []}
 
         records = (
             db.query(
-                FeedbackItem.category,
+                func.coalesce(FeedbackItem.category, "Technical"),
                 func.count(FeedbackItem.id),
                 func.avg(FeedbackItem.category_confidence),
-                func.sum(func.case((FeedbackItem.sentiment == 'Negative', 1), else_=0))
+                func.sum(case((FeedbackItem.sentiment == "Negative", 1), else_=0)),
             )
-            .group_by(FeedbackItem.category)
+            .group_by(func.coalesce(FeedbackItem.category, "Technical"))
             .all()
         )
 
@@ -144,17 +114,18 @@ class CategoryService:
                 "category": cat,
                 "count": count,
                 "percentage": round((count / total) * 100, 1),
-                "avg_confidence": round(avg_conf or 0.85, 2),
-                "negative_count": int(neg_cnt or 0)
+                "avg_confidence": round(float(avg_conf or 0.0), 4),
+                "negative_count": int(neg_cnt or 0),
             }
             for cat, count, avg_conf, neg_cnt in records
         ]
-
         distribution.sort(key=lambda x: x["count"], reverse=True)
 
+        mean_conf = db.query(func.avg(FeedbackItem.category_confidence)).scalar() or 0.0
         return {
             "total_records": total,
-            "distribution": distribution
+            "mean_confidence": round(float(mean_conf), 4),
+            "distribution": distribution,
         }
 
 

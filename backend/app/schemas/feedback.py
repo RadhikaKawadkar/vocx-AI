@@ -58,6 +58,9 @@ class FeedbackOut(BaseModel):
     is_duplicate: bool = False
     duplicate_of_id: Optional[int] = None
     metadata_info: Dict[str, Any] = {}
+    category: Optional[str] = "Technical"
+    category_confidence: Optional[float] = 0.85
+    secondary_categories: List[Any] = []
     created_at: datetime.datetime
 
     model_config = ConfigDict(from_attributes=True)

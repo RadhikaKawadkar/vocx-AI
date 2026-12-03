@@ -39,3 +39,11 @@ __pycache__/
 dist/
 build/
 .vscode/
+
+# Category Classification raw/processed CSVs & model binaries (excluded pending licensing review / size limits)
+# (dataset_summary.json, training scripts, evaluation metrics, plots, and metadata remain tracked)
+backend/ml/category_classification/data/raw/
+backend/ml/category_classification/data/processed/*.csv
+backend/ml/category_classification/artifacts/distilbert/model.safetensors
+backend/ml/category_classification/artifacts/baseline/tfidf_logreg_pipeline.joblib
+backend/ml/category_classification/artifacts/final/tfidf_logreg_pipeline.joblib

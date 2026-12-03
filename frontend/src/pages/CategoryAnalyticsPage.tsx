@@ -41,7 +41,7 @@ export const CategoryAnalyticsPage: React.FC = () => {
   };
 
   const handleBulkClassify = async () => {
-    if (confirm('Run XLM-RoBERTa bulk classification across all database feedback records?')) {
+    if (confirm('Run TF-IDF + Logistic Regression bulk classification across all database feedback records?')) {
       setIsBulkProcessing(true);
       try {
         const res = await categoryApi.bulkClassify();
@@ -56,10 +56,20 @@ export const CategoryAnalyticsPage: React.FC = () => {
   };
 
   if (isLoading || !data) {
-    return <LoadingSpinner label="Evaluating XLM-RoBERTa category predictions..." />;
+    return <LoadingSpinner label="Evaluating TF-IDF + Logistic Regression category predictions..." />;
   }
 
   const topFriction = data.distribution.length > 0 ? data.distribution[0] : null;
+  const meanCertaintyPct =
+    typeof data.mean_confidence === 'number'
+      ? `${(data.mean_confidence * 100).toFixed(1)}%`
+      : data.distribution.length > 0
+      ? `${(
+          (data.distribution.reduce((acc, item) => acc + item.avg_confidence * item.count, 0) /
+            Math.max(1, data.total_records)) *
+          100
+        ).toFixed(1)}%`
+      : '0.0%';
 
   return (
     <div className="space-y-6">
@@ -70,9 +80,9 @@ export const CategoryAnalyticsPage: React.FC = () => {
             <Layers className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-100">XLM-RoBERTa Feedback Category Classification</h1>
+            <h1 className="text-xl font-bold text-slate-100">Feedback Category Classification</h1>
             <p className="text-xs text-slate-400 mt-1">
-              Multilingual category taxonomy: Delivery Issue, Product Quality, Customer Support, Pricing, Payment Problem, App Bug, Feature Request, Positive Feedback.
+              Primary category taxonomy: Payment, Delivery, Refund, Technical, Login.
             </p>
           </div>
         </div>
@@ -92,19 +102,19 @@ export const CategoryAnalyticsPage: React.FC = () => {
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
           <div className="text-xs text-slate-400 font-medium">Categorized Feedback Total</div>
           <div className="text-2xl font-bold text-slate-100 mt-2">{data.total_records}</div>
-          <div className="text-[11px] text-slate-500 mt-1">Classified across 8 business dimensions</div>
+          <div className="text-[11px] text-slate-500 mt-1">Classified across 5 primary categories</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
           <div className="text-xs text-slate-400 font-medium">Highest Volume Category</div>
-          <div className="text-2xl font-bold text-indigo-400 mt-2">{topFriction?.category || 'Product Quality'}</div>
+          <div className="text-2xl font-bold text-indigo-400 mt-2">{topFriction?.category || 'N/A'}</div>
           <div className="text-[11px] text-slate-500 mt-1">{topFriction?.count || 0} feedback entries ({topFriction?.percentage || 0}%)</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
           <div className="text-xs text-slate-400 font-medium">Model Mean Certainty</div>
-          <div className="text-2xl font-bold text-emerald-400 mt-2">88.5%</div>
-          <div className="text-[11px] text-slate-500 mt-1">XLM-RoBERTa multi-label confidence score</div>
+          <div className="text-2xl font-bold text-emerald-400 mt-2">{meanCertaintyPct}</div>
+          <div className="text-[11px] text-slate-500 mt-1">Mean classifier confidence score</div>
         </div>
       </div>
 
@@ -141,7 +151,7 @@ export const CategoryAnalyticsPage: React.FC = () => {
 
         {/* Live Classifier Playground */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-          <h3 className="text-sm font-semibold text-slate-200">Real-Time XLM-RoBERTa Category Classifier</h3>
+          <h3 className="text-sm font-semibold text-slate-200">Real-Time TF-IDF + Logistic Regression Category Classifier</h3>
 
           <div className="space-y-3">
             <textarea

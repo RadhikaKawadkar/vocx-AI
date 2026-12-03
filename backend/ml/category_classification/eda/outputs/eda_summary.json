@@ -1,0 +1,301 @@
+{
+  "total_samples": 23641,
+  "imbalance_ratio_max_to_min": 2.96,
+  "overall_word_len_mean": 12.07,
+  "overall_word_len_p95": 17.0,
+  "overall_word_len_max": 79,
+  "category_stats": {
+    "Payment": {
+      "count": 4019,
+      "percentage": 17.0,
+      "word_len_mean": 11.74,
+      "word_len_median": 11.0,
+      "word_len_p95": 20.0,
+      "char_len_mean": 57.65
+    },
+    "Delivery": {
+      "count": 6832,
+      "percentage": 28.9,
+      "word_len_mean": 12.08,
+      "word_len_median": 12.0,
+      "word_len_p95": 17.0,
+      "char_len_mean": 61.18
+    },
+    "Refund": {
+      "count": 7082,
+      "percentage": 29.96,
+      "word_len_mean": 11.85,
+      "word_len_median": 12.0,
+      "word_len_p95": 17.0,
+      "char_len_mean": 58.02
+    },
+    "Technical": {
+      "count": 2391,
+      "percentage": 10.11,
+      "word_len_mean": 15.02,
+      "word_len_median": 14.0,
+      "word_len_p95": 32.0,
+      "char_len_mean": 80.04
+    },
+    "Login": {
+      "count": 3317,
+      "percentage": 14.03,
+      "word_len_mean": 10.81,
+      "word_len_median": 11.0,
+      "word_len_p95": 14.0,
+      "char_len_mean": 52.84
+    }
+  },
+  "top_words_by_category": {
+    "Payment": [
+      {
+        "word": "payment",
+        "count": 1913
+      },
+      {
+        "word": "card",
+        "count": 1241
+      },
+      {
+        "word": "make",
+        "count": 991
+      },
+      {
+        "word": "pay",
+        "count": 606
+      },
+      {
+        "word": "transfer",
+        "count": 415
+      },
+      {
+        "word": "did",
+        "count": 394
+      },
+      {
+        "word": "report",
+        "count": 363
+      },
+      {
+        "word": "notify",
+        "count": 344
+      },
+      {
+        "word": "problem",
+        "count": 333
+      },
+      {
+        "word": "payments",
+        "count": 295
+      },
+      {
+        "word": "debit",
+        "count": 272
+      },
+      {
+        "word": "credit",
+        "count": 264
+      }
+    ],
+    "Delivery": [
+      {
+        "word": "delivery",
+        "count": 2932
+      },
+      {
+        "word": "report",
+        "count": 2852
+      },
+      {
+        "word": "package",
+        "count": 850
+      },
+      {
+        "word": "items",
+        "count": 752
+      },
+      {
+        "word": "check",
+        "count": 719
+      },
+      {
+        "word": "products",
+        "count": 702
+      },
+      {
+        "word": "shipment",
+        "count": 694
+      },
+      {
+        "word": "information",
+        "count": 684
+      },
+      {
+        "word": "order",
+        "count": 668
+      },
+      {
+        "word": "reporting",
+        "count": 597
+      },
+      {
+        "word": "wrong",
+        "count": 591
+      },
+      {
+        "word": "time",
+        "count": 538
+      }
+    ],
+    "Refund": [
+      {
+        "word": "return",
+        "count": 2794
+      },
+      {
+        "word": "online",
+        "count": 1640
+      },
+      {
+        "word": "refund",
+        "count": 1515
+      },
+      {
+        "word": "reimbursement",
+        "count": 1051
+      },
+      {
+        "word": "information",
+        "count": 1015
+      },
+      {
+        "word": "item",
+        "count": 964
+      },
+      {
+        "word": "product",
+        "count": 920
+      },
+      {
+        "word": "policy",
+        "count": 897
+      },
+      {
+        "word": "status",
+        "count": 751
+      },
+      {
+        "word": "store",
+        "count": 731
+      },
+      {
+        "word": "check",
+        "count": 579
+      },
+      {
+        "word": "send",
+        "count": 575
+      }
+    ],
+    "Technical": [
+      {
+        "word": "app",
+        "count": 1472
+      },
+      {
+        "word": "work",
+        "count": 827
+      },
+      {
+        "word": "report",
+        "count": 757
+      },
+      {
+        "word": "use",
+        "count": 745
+      },
+      {
+        "word": "mobile",
+        "count": 722
+      },
+      {
+        "word": "does",
+        "count": 590
+      },
+      {
+        "word": "issue",
+        "count": 481
+      },
+      {
+        "word": "problem",
+        "count": 439
+      },
+      {
+        "word": "website",
+        "count": 355
+      },
+      {
+        "word": "error",
+        "count": 309
+      },
+      {
+        "word": "phone",
+        "count": 286
+      },
+      {
+        "word": "software",
+        "count": 271
+      }
+    ],
+    "Login": [
+      {
+        "word": "account",
+        "count": 1650
+      },
+      {
+        "word": "password",
+        "count": 945
+      },
+      {
+        "word": "user",
+        "count": 877
+      },
+      {
+        "word": "profile",
+        "count": 449
+      },
+      {
+        "word": "open",
+        "count": 415
+      },
+      {
+        "word": "reset",
+        "count": 394
+      },
+      {
+        "word": "recover",
+        "count": 382
+      },
+      {
+        "word": "create",
+        "count": 367
+      },
+      {
+        "word": "hacked",
+        "count": 300
+      },
+      {
+        "word": "change",
+        "count": 287
+      },
+      {
+        "word": "edit",
+        "count": 190
+      },
+      {
+        "word": "modify",
+        "count": 187
+      }
+    ]
+  }
+}

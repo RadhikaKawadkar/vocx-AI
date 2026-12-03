@@ -1,0 +1,510 @@
+{
+  "test_set_size": 2365,
+  "unseen_suite_size": 20,
+  "models": {
+    "tfidf_logistic_regression": {
+      "accuracy": 0.9949,
+      "macro_precision": 0.9944,
+      "macro_recall": 0.9951,
+      "macro_f1": 0.9947,
+      "weighted_precision": 0.9949,
+      "weighted_recall": 0.9949,
+      "weighted_f1": 0.9949,
+      "per_category": {
+        "Payment": {
+          "precision": 0.9876,
+          "recall": 0.99,
+          "f1_score": 0.9888,
+          "support": 402
+        },
+        "Delivery": {
+          "precision": 0.9956,
+          "recall": 0.9971,
+          "f1_score": 0.9963,
+          "support": 683
+        },
+        "Refund": {
+          "precision": 0.9972,
+          "recall": 0.9944,
+          "f1_score": 0.9958,
+          "support": 708
+        },
+        "Technical": {
+          "precision": 0.9917,
+          "recall": 1.0,
+          "f1_score": 0.9959,
+          "support": 240
+        },
+        "Login": {
+          "precision": 1.0,
+          "recall": 0.994,
+          "f1_score": 0.997,
+          "support": 332
+        }
+      },
+      "confusion_matrix": [
+        [
+          398,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          681,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          704,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          240,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          330
+        ]
+      ],
+      "confusion_pair_analysis": {
+        "Payment_vs_Refund": {
+          "Payment_predicted_as_Refund": 2,
+          "Refund_predicted_as_Payment": 3,
+          "total_pair_confusions": 5
+        },
+        "Technical_vs_Login": {
+          "Technical_predicted_as_Login": 0,
+          "Login_predicted_as_Technical": 2,
+          "total_pair_confusions": 2
+        },
+        "Delivery_vs_Refund": {
+          "Delivery_predicted_as_Refund": 0,
+          "Refund_predicted_as_Delivery": 1,
+          "total_pair_confusions": 1
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n     Payment     0.9876    0.9900    0.9888       402\n    Delivery     0.9956    0.9971    0.9963       683\n      Refund     0.9972    0.9944    0.9958       708\n   Technical     0.9917    1.0000    0.9959       240\n       Login     1.0000    0.9940    0.9970       332\n\n    accuracy                         0.9949      2365\n   macro avg     0.9944    0.9951    0.9947      2365\nweighted avg     0.9949    0.9949    0.9949      2365\n",
+      "avg_inference_ms_per_sample": 0.178,
+      "unseen_generalization_accuracy": 0.95,
+      "unseen_predictions": [
+        {
+          "text": "I was charged twice for my order.",
+          "expected": "Payment",
+          "predicted": "Payment",
+          "confidence": 0.9676,
+          "correct": true
+        },
+        {
+          "text": "My package has not arrived yet.",
+          "expected": "Delivery",
+          "predicted": "Delivery",
+          "confidence": 0.9848,
+          "correct": true
+        },
+        {
+          "text": "I requested a refund but haven't received my money.",
+          "expected": "Refund",
+          "predicted": "Refund",
+          "confidence": 0.9917,
+          "correct": true
+        },
+        {
+          "text": "The application keeps crashing whenever I open it.",
+          "expected": "Technical",
+          "predicted": "Technical",
+          "confidence": 0.7293,
+          "correct": true
+        },
+        {
+          "text": "I am unable to log into my account.",
+          "expected": "Login",
+          "predicted": "Login",
+          "confidence": 0.9061,
+          "correct": true
+        },
+        {
+          "text": "UPI payment failed and money was deducted from my bank account.",
+          "expected": "Payment",
+          "predicted": "Payment",
+          "confidence": 0.694,
+          "correct": true
+        },
+        {
+          "text": "Credit card transaction declined even though my balance is sufficient.",
+          "expected": "Payment",
+          "predicted": "Payment",
+          "confidence": 0.9859,
+          "correct": true
+        },
+        {
+          "text": "Courier lost my parcel and tracking has been stuck for four days.",
+          "expected": "Delivery",
+          "predicted": "Delivery",
+          "confidence": 0.3641,
+          "correct": true
+        },
+        {
+          "text": "Received a damaged product with a missing item inside the box.",
+          "expected": "Delivery",
+          "predicted": "Delivery",
+          "confidence": 0.9609,
+          "correct": true
+        },
+        {
+          "text": "Returned the defective item last week, still waiting for reimbursement.",
+          "expected": "Refund",
+          "predicted": "Refund",
+          "confidence": 0.9477,
+          "correct": true
+        },
+        {
+          "text": "How long does it take for my refund to show up in my wallet?",
+          "expected": "Refund",
+          "predicted": "Refund",
+          "confidence": 0.8834,
+          "correct": true
+        },
+        {
+          "text": "Screen freezes on the checkout page and the app keeps force closing.",
+          "expected": "Technical",
+          "predicted": "Technical",
+          "confidence": 0.8098,
+          "correct": true
+        },
+        {
+          "text": "After the latest update the mobile app throws an unexpected error on startup.",
+          "expected": "Technical",
+          "predicted": "Technical",
+          "confidence": 0.9822,
+          "correct": true
+        },
+        {
+          "text": "OTP is not coming and I am locked out when trying to sign in.",
+          "expected": "Login",
+          "predicted": "Payment",
+          "confidence": 0.5225,
+          "correct": false
+        },
+        {
+          "text": "Forgot my password and cannot reset it to access my profile.",
+          "expected": "Login",
+          "predicted": "Login",
+          "confidence": 0.9988,
+          "correct": true
+        },
+        {
+          "text": "packge nt delivred yet!! very late shippng",
+          "expected": "Delivery",
+          "predicted": "Delivery",
+          "confidence": 0.9353,
+          "correct": true
+        },
+        {
+          "text": "appliaction crashs evry time i opn it!!!",
+          "expected": "Technical",
+          "predicted": "Technical",
+          "confidence": 0.5162,
+          "correct": true
+        },
+        {
+          "text": "unabel to logn into my acount, passwrd reset failng",
+          "expected": "Login",
+          "predicted": "Login",
+          "confidence": 0.9658,
+          "correct": true
+        },
+        {
+          "text": "dobule chargd on my visa crd at chekout!",
+          "expected": "Payment",
+          "predicted": "Payment",
+          "confidence": 0.8551,
+          "correct": true
+        },
+        {
+          "text": "still waitng fr my refnd money back pls!!",
+          "expected": "Refund",
+          "predicted": "Refund",
+          "confidence": 0.9749,
+          "correct": true
+        }
+      ]
+    },
+    "distilbert_fine_tuned": {
+      "accuracy": 0.9966,
+      "macro_precision": 0.9959,
+      "macro_recall": 0.9964,
+      "macro_f1": 0.9962,
+      "weighted_precision": 0.9966,
+      "weighted_recall": 0.9966,
+      "weighted_f1": 0.9966,
+      "per_category": {
+        "Payment": {
+          "precision": 0.995,
+          "recall": 0.9851,
+          "f1_score": 0.99,
+          "support": 402
+        },
+        "Delivery": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 683
+        },
+        "Refund": {
+          "precision": 0.9958,
+          "recall": 0.9972,
+          "f1_score": 0.9965,
+          "support": 708
+        },
+        "Technical": {
+          "precision": 0.9917,
+          "recall": 1.0,
+          "f1_score": 0.9959,
+          "support": 240
+        },
+        "Login": {
+          "precision": 0.997,
+          "recall": 1.0,
+          "f1_score": 0.9985,
+          "support": 332
+        }
+      },
+      "confusion_matrix": [
+        [
+          396,
+          0,
+          3,
+          2,
+          1
+        ],
+        [
+          0,
+          683,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          706,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          240,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          332
+        ]
+      ],
+      "confusion_pair_analysis": {
+        "Payment_vs_Refund": {
+          "Payment_predicted_as_Refund": 3,
+          "Refund_predicted_as_Payment": 2,
+          "total_pair_confusions": 5
+        },
+        "Technical_vs_Login": {
+          "Technical_predicted_as_Login": 0,
+          "Login_predicted_as_Technical": 0,
+          "total_pair_confusions": 0
+        },
+        "Delivery_vs_Refund": {
+          "Delivery_predicted_as_Refund": 0,
+          "Refund_predicted_as_Delivery": 0,
+          "total_pair_confusions": 0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n     Payment     0.9950    0.9851    0.9900       402\n    Delivery     1.0000    1.0000    1.0000       683\n      Refund     0.9958    0.9972    0.9965       708\n   Technical     0.9917    1.0000    0.9959       240\n       Login     0.9970    1.0000    0.9985       332\n\n    accuracy                         0.9966      2365\n   macro avg     0.9959    0.9964    0.9962      2365\nweighted avg     0.9966    0.9966    0.9966      2365\n",
+      "avg_inference_ms_per_sample": 26.991,
+      "unseen_generalization_accuracy": 0.8,
+      "unseen_predictions": [
+        {
+          "text": "I was charged twice for my order.",
+          "expected": "Payment",
+          "predicted": "Payment",
+          "confidence": 0.9993,
+          "correct": true
+        },
+        {
+          "text": "My package has not arrived yet.",
+          "expected": "Delivery",
+          "predicted": "Delivery",
+          "confidence": 0.9995,
+          "correct": true
+        },
+        {
+          "text": "I requested a refund but haven't received my money.",
+          "expected": "Refund",
+          "predicted": "Refund",
+          "confidence": 0.9996,
+          "correct": true
+        },
+        {
+          "text": "The application keeps crashing whenever I open it.",
+          "expected": "Technical",
+          "predicted": "Login",
+          "confidence": 0.9625,
+          "correct": false
+        },
+        {
+          "text": "I am unable to log into my account.",
+          "expected": "Login",
+          "predicted": "Login",
+          "confidence": 0.9996,
+          "correct": true
+        },
+        {
+          "text": "UPI payment failed and money was deducted from my bank account.",
+          "expected": "Payment",
+          "predicted": "Refund",
+          "confidence": 0.8492,
+          "correct": false
+        },
+        {
+          "text": "Credit card transaction declined even though my balance is sufficient.",
+          "expected": "Payment",
+          "predicted": "Payment",
+          "confidence": 0.9992,
+          "correct": true
+        },
+        {
+          "text": "Courier lost my parcel and tracking has been stuck for four days.",
+          "expected": "Delivery",
+          "predicted": "Delivery",
+          "confidence": 0.9994,
+          "correct": true
+        },
+        {
+          "text": "Received a damaged product with a missing item inside the box.",
+          "expected": "Delivery",
+          "predicted": "Delivery",
+          "confidence": 0.9994,
+          "correct": true
+        },
+        {
+          "text": "Returned the defective item last week, still waiting for reimbursement.",
+          "expected": "Refund",
+          "predicted": "Refund",
+          "confidence": 0.9995,
+          "correct": true
+        },
+        {
+          "text": "How long does it take for my refund to show up in my wallet?",
+          "expected": "Refund",
+          "predicted": "Refund",
+          "confidence": 0.9996,
+          "correct": true
+        },
+        {
+          "text": "Screen freezes on the checkout page and the app keeps force closing.",
+          "expected": "Technical",
+          "predicted": "Payment",
+          "confidence": 0.9979,
+          "correct": false
+        },
+        {
+          "text": "After the latest update the mobile app throws an unexpected error on startup.",
+          "expected": "Technical",
+          "predicted": "Technical",
+          "confidence": 0.9989,
+          "correct": true
+        },
+        {
+          "text": "OTP is not coming and I am locked out when trying to sign in.",
+          "expected": "Login",
+          "predicted": "Payment",
+          "confidence": 0.9988,
+          "correct": false
+        },
+        {
+          "text": "Forgot my password and cannot reset it to access my profile.",
+          "expected": "Login",
+          "predicted": "Login",
+          "confidence": 0.9996,
+          "correct": true
+        },
+        {
+          "text": "packge nt delivred yet!! very late shippng",
+          "expected": "Delivery",
+          "predicted": "Delivery",
+          "confidence": 0.9992,
+          "correct": true
+        },
+        {
+          "text": "appliaction crashs evry time i opn it!!!",
+          "expected": "Technical",
+          "predicted": "Technical",
+          "confidence": 0.9906,
+          "correct": true
+        },
+        {
+          "text": "unabel to logn into my acount, passwrd reset failng",
+          "expected": "Login",
+          "predicted": "Login",
+          "confidence": 0.9994,
+          "correct": true
+        },
+        {
+          "text": "dobule chargd on my visa crd at chekout!",
+          "expected": "Payment",
+          "predicted": "Payment",
+          "confidence": 0.9899,
+          "correct": true
+        },
+        {
+          "text": "still waitng fr my refnd money back pls!!",
+          "expected": "Refund",
+          "predicted": "Refund",
+          "confidence": 0.9996,
+          "correct": true
+        }
+      ]
+    }
+  },
+  "selected_model": "tfidf_logistic_regression",
+  "selection_justification": "Selected TF-IDF + Logistic Regression (test Macro F1=0.9947, unseen accuracy=0.9500, latency=0.18 ms/review) over DistilBERT (test Macro F1=0.9962, unseen accuracy=0.8000) based on superior or equivalent empirical performance and lower computational footprint.",
+  "comparison_table": [
+    {
+      "model": "tfidf_logistic_regression",
+      "test_accuracy": 0.9949,
+      "macro_precision": 0.9944,
+      "macro_recall": 0.9951,
+      "macro_f1": 0.9947,
+      "weighted_f1": 0.9949,
+      "unseen_accuracy": 0.95,
+      "latency_ms_per_sample": 0.178
+    },
+    {
+      "model": "distilbert_fine_tuned",
+      "test_accuracy": 0.9966,
+      "macro_precision": 0.9959,
+      "macro_recall": 0.9964,
+      "macro_f1": 0.9962,
+      "weighted_f1": 0.9966,
+      "unseen_accuracy": 0.8,
+      "latency_ms_per_sample": 26.991
+    }
+  ]
+}

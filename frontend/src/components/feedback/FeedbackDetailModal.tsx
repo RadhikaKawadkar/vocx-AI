@@ -58,11 +58,16 @@ export const FeedbackDetailModal: React.FC<FeedbackDetailModalProps> = ({ item, 
         </div>
 
         {/* Intelligence Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <div className="p-3 bg-slate-800/40 rounded-xl border border-slate-700/50">
             <div className="text-[10px] text-slate-500 uppercase font-semibold">Sentiment</div>
             <div className="text-sm font-bold text-slate-200 mt-1">{item.sentiment}</div>
             <div className="text-[10px] text-slate-400">Score: {item.sentiment_score}</div>
+          </div>
+
+          <div className="p-3 bg-slate-800/40 rounded-xl border border-slate-700/50">
+            <div className="text-[10px] text-slate-500 uppercase font-semibold">Category</div>
+            <div className="text-xs font-bold text-emerald-400 mt-1 truncate">{item.category || 'Uncategorized'}</div>
           </div>
 
           <div className="p-3 bg-slate-800/40 rounded-xl border border-slate-700/50">

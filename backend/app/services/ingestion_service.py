@@ -12,7 +12,22 @@ from app.models.feedback import FeedbackItem
 from app.schemas.feedback import FeedbackCreate, IngestionSummaryResponse, IngestionStatsResponse
 from app.services.nlp_engine import nlp_engine
 from app.services.automation_service import automation_service
+from app.services.category_service import category_service, resolve_text_for_category
 from app.utils.logger import logger
+
+
+def _classify_ingested_feedback(raw_text: str, nlp_res: Dict[str, Any]) -> Dict[str, Any]:
+    """Run downstream category classification on translated English text safely."""
+    text_for_cat = resolve_text_for_category(
+        original_text=raw_text,
+        detected_language=nlp_res.get("detected_language"),
+        english_translation=nlp_res.get("english_translation"),
+    )
+    try:
+        return category_service.classify_text(text_for_cat, nlp_res.get("sentiment"))
+    except Exception as exc:
+        logger.warning(f"Category classification fallback triggered during ingestion: {exc}")
+        return {"primary_category": "Technical", "confidence": 0.0, "secondary_categories": []}
 
 
 class IngestionService:
@@ -37,6 +52,7 @@ class IngestionService:
         is_dup, dup_of_id = IngestionService.check_duplicate(db, content_hash)
 
         nlp_result = nlp_engine.process_feedback(feedback_in.original_text, source=feedback_in.source)
+        cat_result = _classify_ingested_feedback(feedback_in.original_text, nlp_result)
 
         db_item = FeedbackItem(
             customer_id=feedback_in.customer_id,
@@ -57,7 +73,10 @@ class IngestionService:
             batch_id=feedback_in.batch_id or f"manual-{uuid.uuid4().hex[:8]}",
             is_duplicate=is_dup,
             duplicate_of_id=dup_of_id,
-            metadata_info=feedback_in.metadata_info or {}
+            metadata_info=feedback_in.metadata_info or {},
+            category=cat_result["primary_category"],
+            category_confidence=cat_result["confidence"],
+            secondary_categories=cat_result["secondary_categories"]
         )
         db.add(db_item)
         db.commit()
@@ -134,6 +153,7 @@ class IngestionService:
                 meta["filename"] = filename
 
                 nlp_res = nlp_engine.process_feedback(raw_text, source=row_source)
+                cat_res = _classify_ingested_feedback(raw_text, nlp_res)
 
                 db_item = FeedbackItem(
                     customer_id=cust_id,
@@ -154,7 +174,10 @@ class IngestionService:
                     batch_id=batch_id,
                     is_duplicate=is_dup,
                     duplicate_of_id=dup_of_id,
-                    metadata_info=meta
+                    metadata_info=meta,
+                    category=cat_res["primary_category"],
+                    category_confidence=cat_res["confidence"],
+                    secondary_categories=cat_res["secondary_categories"]
                 )
                 db.add(db_item)
                 imported_count += 1
@@ -241,6 +264,7 @@ class IngestionService:
                 meta["filename"] = filename
 
                 nlp_res = nlp_engine.process_feedback(raw_text, source=row_source)
+                cat_res = _classify_ingested_feedback(raw_text, nlp_res)
 
                 db_item = FeedbackItem(
                     customer_id=cust_id,
@@ -261,7 +285,10 @@ class IngestionService:
                     batch_id=batch_id,
                     is_duplicate=is_dup,
                     duplicate_of_id=dup_of_id,
-                    metadata_info=meta
+                    metadata_info=meta,
+                    category=cat_res["primary_category"],
+                    category_confidence=cat_res["confidence"],
+                    secondary_categories=cat_res["secondary_categories"]
                 )
                 db.add(db_item)
                 imported_count += 1

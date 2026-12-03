@@ -1,0 +1,23 @@
+{
+  "categories": [
+    "Payment",
+    "Delivery",
+    "Refund",
+    "Technical",
+    "Login"
+  ],
+  "label_to_id": {
+    "Payment": 0,
+    "Delivery": 1,
+    "Refund": 2,
+    "Technical": 3,
+    "Login": 4
+  },
+  "id_to_label": {
+    "0": "Payment",
+    "1": "Delivery",
+    "2": "Refund",
+    "3": "Technical",
+    "4": "Login"
+  }
+}

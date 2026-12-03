@@ -10,5 +10,5 @@ api_router.include_router(automation.router, prefix="/automation", tags=["Automa
 api_router.include_router(nlp.router, prefix="/nlp", tags=["Live Multilingual NLP Intelligence"])
 api_router.include_router(language.router, prefix="/language", tags=["FastText Language Detection Engine"])
 api_router.include_router(translation.router, prefix="/translation", tags=["Indic Translation Engine"])
-api_router.include_router(category.router, prefix="/category", tags=["XLM-RoBERTa Category Classification"])
+api_router.include_router(category.router, prefix="/category", tags=["TF-IDF + Logistic Regression Category Classification"])
 api_router.include_router(sentiment.router, prefix="/sentiment", tags=["Indic Sentiment Analysis"])

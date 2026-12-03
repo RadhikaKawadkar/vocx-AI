@@ -29,8 +29,8 @@ class FeedbackItem(Base):
     duplicate_of_id = Column(Integer, nullable=True)
     metadata_info = Column(JSON, default=dict)
 
-    # Module 5: Multilingual Category Classification
-    category = Column(String(50), index=True, nullable=False, default="Product Quality")  # Delivery Issue, Product Quality, Customer Support, Pricing, Payment Problem, App Bug, Feature Request, Positive Feedback
+    # Module 5: Category Classification
+    category = Column(String(50), index=True, nullable=False, default="Technical")  # Payment, Delivery, Refund, Technical, Login
     category_confidence = Column(Float, default=0.85)
     secondary_categories = Column(JSON, default=list)
 

@@ -1,0 +1,96 @@
+{
+  "model_type": "tfidf_logistic_regression",
+  "random_seed": 42,
+  "best_experiment": "word_char_union_C2_balanced",
+  "best_config": {
+    "name": "word_char_union_C2_balanced",
+    "word_ngram_range": [
+      1,
+      2
+    ],
+    "use_char_ngrams": true,
+    "max_word_features": 30000,
+    "max_char_features": 25000,
+    "C": 2.0,
+    "class_weight": "balanced"
+  },
+  "best_val_macro_f1": 0.9966,
+  "all_experiments": [
+    {
+      "name": "word_unigram_C1_balanced",
+      "config": {
+        "name": "word_unigram_C1_balanced",
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "use_char_ngrams": false,
+        "max_word_features": 20000,
+        "max_char_features": 0,
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "train_seconds": 1.215,
+      "val_accuracy": 0.9911,
+      "val_macro_f1": 0.9921,
+      "val_weighted_f1": 0.9911
+    },
+    {
+      "name": "word_bigram_C1_balanced",
+      "config": {
+        "name": "word_bigram_C1_balanced",
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "use_char_ngrams": false,
+        "max_word_features": 30000,
+        "max_char_features": 0,
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "train_seconds": 2.22,
+      "val_accuracy": 0.9903,
+      "val_macro_f1": 0.9903,
+      "val_weighted_f1": 0.9903
+    },
+    {
+      "name": "word_bigram_C3_balanced",
+      "config": {
+        "name": "word_bigram_C3_balanced",
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "use_char_ngrams": false,
+        "max_word_features": 30000,
+        "max_char_features": 0,
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "train_seconds": 2.683,
+      "val_accuracy": 0.9937,
+      "val_macro_f1": 0.9934,
+      "val_weighted_f1": 0.9937
+    },
+    {
+      "name": "word_char_union_C2_balanced",
+      "config": {
+        "name": "word_char_union_C2_balanced",
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "use_char_ngrams": true,
+        "max_word_features": 30000,
+        "max_char_features": 25000,
+        "C": 2.0,
+        "class_weight": "balanced"
+      },
+      "train_seconds": 6.575,
+      "val_accuracy": 0.9966,
+      "val_macro_f1": 0.9966,
+      "val_weighted_f1": 0.9966
+    }
+  ]
+}

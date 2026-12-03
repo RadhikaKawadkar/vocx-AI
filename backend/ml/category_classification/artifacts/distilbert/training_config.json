@@ -1,0 +1,52 @@
+{
+  "model_type": "distilbert_fine_tuned",
+  "pretrained_base_model": "distilbert-base-uncased",
+  "trained_from_scratch": false,
+  "num_labels": 5,
+  "categories": [
+    "Payment",
+    "Delivery",
+    "Refund",
+    "Technical",
+    "Login"
+  ],
+  "random_seed": 42,
+  "epochs_configured": 2,
+  "epochs_completed": 2,
+  "best_epoch": 2,
+  "best_val_macro_f1": 0.9987,
+  "batch_size": 32,
+  "learning_rate": 4e-05,
+  "weight_decay": 0.01,
+  "max_length": 64,
+  "early_stopping_patience": 2,
+  "class_weights_smoothed": {
+    "Payment": 1.0847,
+    "Delivery": 0.8319,
+    "Refund": 0.817,
+    "Technical": 1.4061,
+    "Login": 1.194
+  },
+  "device": "cpu",
+  "total_training_seconds": 3095.04,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.218,
+      "val_loss": 0.0124,
+      "val_accuracy": 0.9975,
+      "val_macro_f1": 0.9975,
+      "val_weighted_f1": 0.9975,
+      "epoch_seconds": 1570.52
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0078,
+      "val_loss": 0.0073,
+      "val_accuracy": 0.9987,
+      "val_macro_f1": 0.9987,
+      "val_weighted_f1": 0.9987,
+      "epoch_seconds": 1523.75
+    }
+  ]
+}
