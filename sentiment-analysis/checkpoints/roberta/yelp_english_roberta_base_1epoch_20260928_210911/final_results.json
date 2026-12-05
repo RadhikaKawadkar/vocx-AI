@@ -1,0 +1,151 @@
+{
+  "status": "completed",
+  "model_name": "roberta-base",
+  "training": {
+    "training_examples": 584978,
+    "epochs_completed": 1,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 2,
+    "optimizer_steps": 36562,
+    "training_loss": 0.44084287248045567,
+    "steps_per_second": 2.8708595203040543,
+    "elapsed_training_time_seconds": 12735.558720799998
+  },
+  "gpu": {
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "gpu_total_memory_mb": 6144,
+    "gpu_peak_allocated_memory_mb": 2559,
+    "gpu_peak_reserved_memory_mb": 2666
+  },
+  "validation": {
+    "accuracy": 0.8338410412628081,
+    "macro_f1": 0.7903826022861501,
+    "weighted_f1": 0.8296770533143653,
+    "per_class": {
+      "0": {
+        "label_name": "Negative",
+        "precision": 0.8758174847778697,
+        "recall": 0.8962652409708066,
+        "f1": 0.8859233913126129,
+        "support": 25999
+      },
+      "1": {
+        "label_name": "Neutral",
+        "precision": 0.6425821470140568,
+        "recall": 0.5520769230769231,
+        "f1": 0.5939012784972485,
+        "support": 13000
+      },
+      "2": {
+        "label_name": "Positive",
+        "precision": 0.8712853102156265,
+        "recall": 0.9123043193968999,
+        "f1": 0.8913231370485889,
+        "support": 25999
+      }
+    },
+    "confusion_matrix": [
+      [
+        23302,
+        2133,
+        564
+      ],
+      [
+        2883,
+        7177,
+        2940
+      ],
+      [
+        421,
+        1859,
+        23719
+      ]
+    ],
+    "loss": 0.3996088669781993,
+    "examples": 64998
+  },
+  "test": {
+    "accuracy": 0.83206,
+    "macro_f1": 0.7878380892007897,
+    "weighted_f1": 0.8278774964015063,
+    "per_class": {
+      "0": {
+        "label_name": "Negative",
+        "precision": 0.8751402781166138,
+        "recall": 0.8968,
+        "f1": 0.8858377577478701,
+        "support": 20000
+      },
+      "1": {
+        "label_name": "Neutral",
+        "precision": 0.6350754936120789,
+        "recall": 0.5468,
+        "f1": 0.5876410531972058,
+        "support": 10000
+      },
+      "2": {
+        "label_name": "Positive",
+        "precision": 0.870973917205073,
+        "recall": 0.90995,
+        "f1": 0.8900354566572931,
+        "support": 20000
+      }
+    },
+    "confusion_matrix": [
+      [
+        17936,
+        1665,
+        399
+      ],
+      [
+        2235,
+        5468,
+        2297
+      ],
+      [
+        324,
+        1477,
+        18199
+      ]
+    ],
+    "loss": 0.4045955944824219,
+    "examples": 50000
+  },
+  "baseline_comparison": {
+    "val": {
+      "accuracy": {
+        "tfidf_linear_svc": 0.7985784177974707,
+        "roberta_base": 0.8338410412628081,
+        "roberta_minus_tfidf": 0.03526262346533737
+      },
+      "macro_f1": {
+        "tfidf_linear_svc": 0.743065438588043,
+        "roberta_base": 0.7903826022861501,
+        "roberta_minus_tfidf": 0.04731716369810712
+      },
+      "weighted_f1": {
+        "tfidf_linear_svc": 0.7907037750342883,
+        "roberta_base": 0.8296770533143653,
+        "roberta_minus_tfidf": 0.038973278280076906
+      }
+    },
+    "test": {
+      "accuracy": {
+        "tfidf_linear_svc": 0.79566,
+        "roberta_base": 0.83206,
+        "roberta_minus_tfidf": 0.03639999999999999
+      },
+      "macro_f1": {
+        "tfidf_linear_svc": 0.7389143132600356,
+        "roberta_base": 0.7878380892007897,
+        "roberta_minus_tfidf": 0.04892377594075403
+      },
+      "weighted_f1": {
+        "tfidf_linear_svc": 0.7875411052470265,
+        "roberta_base": 0.8278774964015063,
+        "roberta_minus_tfidf": 0.040336391154479845
+      }
+    }
+  },
+  "model_checkpoint": "C:\\Users\\satya\\OneDrive\\Desktop\\EDI_Sem5\\sentiment-analysis\\checkpoints\\roberta\\yelp_english_roberta_base_1epoch_20260928_210911\\model"
+}

@@ -1,0 +1,22 @@
+{
+  "data/raw/bengali/README.md": "db16e28d1e353ccc0c7b2ca5bf235999c5e13bb960734b2d957320315dbc6256",
+  "data/raw/bengali/Test.csv": "46f6f4c2812ea204d08f0c9e77b0b48a4a3a93aa7905e37f65e45ac259507ed6",
+  "data/raw/bengali/Train.csv": "2755f05aaa3198b7d7e00241974362a770a4467267048a3956b18ef95116377e",
+  "data/raw/bengali/Val.csv": "0b19347a83d5c56a6cff70561291bbe902b743f4a76d8b02eb625cd6880bb3ca",
+  "data/raw/english/test-00000-of-00001.parquet": "bf06d5969bff93ecd4a6d4b330643761ce108b42e9b8a894cf82c9df02a08540",
+  "data/raw/english/train-00000-of-00001.parquet": "da3ca3dcc52b1e2e44195b53668610d645a59010a985dd45aa12e1109cd44601",
+  "data/raw/hindi/extracted/ReviewSentimentDataset-SentenceClassification/ReadMe.txt": "8eadcd7cdace3c939e68943ff1b892b5a06bb1c1815283e8d4ec73636b2dd662",
+  "data/raw/hindi/extracted/ReviewSentimentDataset-SentenceClassification/ReviewSentimentDataset-SentenceClassification.xml": "e6555d78978f0bcff0a59617c3cf82f0efae83e773ade8a5d3f650ccf582aceb",
+  "data/raw/hindi/ReviewSentimentDataset-SentenceClassification.zip": "0dc4925b4bf2ec6ea28ce84f6fc2970e3db8a035001993d7b183bb0eb5702e70",
+  "data/raw/marathi/MahaSent_All_Test.csv": "5c23cd360a94f3d285779601f5fe8fec20a1dfb3a58714e5c5e949c08d1a9b38",
+  "data/raw/marathi/MahaSent_All_Train.csv": "77fcf03b226d2b3b9475bd837de16b758368189c5c3eaf7b86344add588ffe3f",
+  "data/raw/marathi/MahaSent_All_Val.csv": "8f760edbb30734cfb2e2c741f7aa13611329f663c322f038be61554ed3213cbb",
+  "data/raw/marathi/MahaSent_MR_Test.csv": "884c4eff84e9747fcc35550e1573a5b5a0cc808f9ee3a962fbb0fce01990ca88",
+  "data/raw/marathi/MahaSent_MR_Train.csv": "31792a42f68ee11f8107d75e0946072f057d2355a5ded989936dae98bb60bfa3",
+  "data/raw/marathi/MahaSent_MR_Val.csv": "98a37fd2cc472c7cf9b610f05a1d01a81de9d2d3782c1779aed6504d4ccc8f12",
+  "data/raw/marathi/README.md": "26b639c616f5cdcf40bd901cc384a8ba941235c11752b5c6fe94b50027a74e62",
+  "data/raw/tamil/Tamil_first_ready_for_sentiment.csv": "67aa6f24779a10975adcafe5a0a17f81b13ca4c21482218ef017c6144dbd9784",
+  "data/raw/telugu/Sentiment_test.csv": "1bd9ace1f60984e3a33d64868bb44ba3d0fd6f10703a0baccc9e2435b26721ca",
+  "data/raw/telugu/Sentiment_train.csv": "99428a03ef387ef4d51576a8a76619c0e8199f96536d3807cfc22a95a4b488ff",
+  "data/raw/telugu/Sentiment_valid.csv": "9f066669a9ec9541fb168d0a10bf322beb559b617458fc4cf302fd81b8913c7d"
+}

@@ -1,0 +1,36 @@
+{
+  "project": "VOCX AI sentiment analysis",
+  "architecture": "English-only production sentiment",
+  "dataset": "Yelp Review Full",
+  "dataset_split_contract": {
+    "train": 584978,
+    "val": 64998,
+    "test": 50000
+  },
+  "canonical_labels": {
+    "0": "Negative",
+    "1": "Neutral",
+    "2": "Positive"
+  },
+  "vectorizer": {
+    "type": "TfidfVectorizer",
+    "lowercase": true,
+    "strip_accents": "unicode",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 200000,
+    "sublinear_tf": true
+  },
+  "classifier": {
+    "type": "LinearSVC",
+    "C": 1.0,
+    "loss": "squared_hinge",
+    "dual": "auto",
+    "random_state": 42
+  },
+  "training_time_seconds": 353.508,
+  "notes": "Chosen over Logistic Regression for strong sparse-text performance and practical large-scale TF-IDF training efficiency."
+}

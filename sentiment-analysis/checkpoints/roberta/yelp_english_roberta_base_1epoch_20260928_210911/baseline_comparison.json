@@ -1,0 +1,36 @@
+{
+  "val": {
+    "accuracy": {
+      "tfidf_linear_svc": 0.7985784177974707,
+      "roberta_base": 0.8338410412628081,
+      "roberta_minus_tfidf": 0.03526262346533737
+    },
+    "macro_f1": {
+      "tfidf_linear_svc": 0.743065438588043,
+      "roberta_base": 0.7903826022861501,
+      "roberta_minus_tfidf": 0.04731716369810712
+    },
+    "weighted_f1": {
+      "tfidf_linear_svc": 0.7907037750342883,
+      "roberta_base": 0.8296770533143653,
+      "roberta_minus_tfidf": 0.038973278280076906
+    }
+  },
+  "test": {
+    "accuracy": {
+      "tfidf_linear_svc": 0.79566,
+      "roberta_base": 0.83206,
+      "roberta_minus_tfidf": 0.03639999999999999
+    },
+    "macro_f1": {
+      "tfidf_linear_svc": 0.7389143132600356,
+      "roberta_base": 0.7878380892007897,
+      "roberta_minus_tfidf": 0.04892377594075403
+    },
+    "weighted_f1": {
+      "tfidf_linear_svc": 0.7875411052470265,
+      "roberta_base": 0.8278774964015063,
+      "roberta_minus_tfidf": 0.040336391154479845
+    }
+  }
+}

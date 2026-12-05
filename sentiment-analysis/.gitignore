@@ -1,0 +1,27 @@
+# Python & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Large raw and processed training datasets (not for Git)
+data/raw/
+data/processed/combined/
+data/processed/per_language/
+
+# Superseded / temporary / aborted experiment checkpoints
+checkpoints/muril/
+checkpoints/roberta_timing/
+
+# Temporary logs & secrets
+*.log
+.env
+*.tmp

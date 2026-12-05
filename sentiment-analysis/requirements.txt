@@ -1,0 +1,9 @@
+# Inference dependencies for Member 4: Sentiment Analysis (VOCX AI)
+# Verified on Python 3.14.3 with torch 2.14.0+cu130, transformers 5.17.0,
+# safetensors 0.8.0, tokenizers 0.23.2, numpy 2.5.3.
+
+torch>=2.0.0
+transformers>=4.35.0
+safetensors>=0.4.0
+tokenizers>=0.15.0
+numpy>=1.24.0

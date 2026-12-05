@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "model_name": "roberta-base",
+  "train_examples_expected": 584978,
+  "validation_examples_expected": 64998,
+  "test_examples_expected": 50000,
+  "labels": {
+    "0": "Negative",
+    "1": "Neutral",
+    "2": "Positive"
+  },
+  "epochs": 1,
+  "max_length": 128,
+  "batch_size": 8,
+  "gradient_accumulation_steps": 2,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "gradient_clip_norm": 1.0,
+  "mixed_precision": "fp16",
+  "seed": 42,
+  "training_split": "C:\\Users\\satya\\OneDrive\\Desktop\\EDI_Sem5\\sentiment-analysis\\data\\processed\\combined\\combined_train.csv",
+  "validation_split": "C:\\Users\\satya\\OneDrive\\Desktop\\EDI_Sem5\\sentiment-analysis\\data\\processed\\combined\\combined_val.csv",
+  "test_split": "C:\\Users\\satya\\OneDrive\\Desktop\\EDI_Sem5\\sentiment-analysis\\data\\processed\\combined\\combined_test.csv",
+  "test_loaded_after_training": true,
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "output_dir": "C:\\Users\\satya\\OneDrive\\Desktop\\EDI_Sem5\\sentiment-analysis\\checkpoints\\roberta\\yelp_english_roberta_base_1epoch_20260928_210911",
+  "completed_at": "2026-09-29T00:48:27"
+}

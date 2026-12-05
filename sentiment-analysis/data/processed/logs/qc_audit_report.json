@@ -1,0 +1,154 @@
+{
+  "checks_passed": true,
+  "row_counts": {
+    "hi": {
+      "train": 4176,
+      "val": 522,
+      "test": 522,
+      "total": 5220
+    },
+    "mr": {
+      "train": 47647,
+      "val": 5967,
+      "test": 6734,
+      "total": 60348
+    },
+    "bn": {
+      "train": 10415,
+      "val": 1475,
+      "test": 1526,
+      "total": 13416
+    },
+    "te": {
+      "train": 24457,
+      "val": 3502,
+      "test": 7011,
+      "total": 34970
+    },
+    "ta": {
+      "train": 10640,
+      "val": 1330,
+      "test": 1331,
+      "total": 13301
+    },
+    "en": {
+      "train": 584978,
+      "val": 64998,
+      "test": 50000,
+      "total": 699976
+    }
+  },
+  "class_distributions": {
+    "hi_train": {
+      "neg_0": 568,
+      "neu_1": 1779,
+      "pos_2": 1829,
+      "total": 4176
+    },
+    "hi_val": {
+      "neg_0": 71,
+      "neu_1": 222,
+      "pos_2": 229,
+      "total": 522
+    },
+    "hi_test": {
+      "neg_0": 71,
+      "neu_1": 223,
+      "pos_2": 228,
+      "total": 522
+    },
+    "mr_train": {
+      "neg_0": 15943,
+      "neu_1": 15943,
+      "pos_2": 15761,
+      "total": 47647
+    },
+    "mr_val": {
+      "neg_0": 1992,
+      "neu_1": 1993,
+      "pos_2": 1982,
+      "total": 5967
+    },
+    "mr_test": {
+      "neg_0": 2248,
+      "neu_1": 2244,
+      "pos_2": 2242,
+      "total": 6734
+    },
+    "bn_train": {
+      "neg_0": 3566,
+      "neu_1": 2499,
+      "pos_2": 4350,
+      "total": 10415
+    },
+    "bn_val": {
+      "neg_0": 549,
+      "neu_1": 333,
+      "pos_2": 593,
+      "total": 1475
+    },
+    "bn_test": {
+      "neg_0": 557,
+      "neu_1": 334,
+      "pos_2": 635,
+      "total": 1526
+    },
+    "te_train": {
+      "neg_0": 4727,
+      "neu_1": 13138,
+      "pos_2": 6592,
+      "total": 24457
+    },
+    "te_val": {
+      "neg_0": 694,
+      "neu_1": 1872,
+      "pos_2": 936,
+      "total": 3502
+    },
+    "te_test": {
+      "neg_0": 1297,
+      "neu_1": 3809,
+      "pos_2": 1905,
+      "total": 7011
+    },
+    "ta_train": {
+      "neg_0": 1621,
+      "neu_1": 675,
+      "pos_2": 8344,
+      "total": 10640
+    },
+    "ta_val": {
+      "neg_0": 202,
+      "neu_1": 85,
+      "pos_2": 1043,
+      "total": 1330
+    },
+    "ta_test": {
+      "neg_0": 203,
+      "neu_1": 84,
+      "pos_2": 1044,
+      "total": 1331
+    },
+    "en_train": {
+      "neg_0": 233987,
+      "neu_1": 116999,
+      "pos_2": 233992,
+      "total": 584978
+    },
+    "en_val": {
+      "neg_0": 25999,
+      "neu_1": 13000,
+      "pos_2": 25999,
+      "total": 64998
+    },
+    "en_test": {
+      "neg_0": 20000,
+      "neu_1": 10000,
+      "pos_2": 20000,
+      "total": 50000
+    }
+  },
+  "leakage_checks": {},
+  "raw_integrity": true,
+  "schema_verified": true
+}

@@ -1,0 +1,10 @@
+{
+  "training_examples": 584978,
+  "epochs_completed": 1,
+  "batch_size": 8,
+  "gradient_accumulation_steps": 2,
+  "optimizer_steps": 36562,
+  "training_loss": 0.44084287248045567,
+  "steps_per_second": 2.8708595203040543,
+  "elapsed_training_time_seconds": 12735.558720799998
+}
